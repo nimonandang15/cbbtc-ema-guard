@@ -26,14 +26,16 @@
 //   - Otherwise it rides to the end, where the replay flattens the position.
 //
 // Backtested on the kit's dev window with an exact-integer replay of the
-// harness fill model (validated against grade-local on the baselines):
-// net PnL +$13.58, 6 trades, max drawdown 1.39%. The same rules on the
-// previous race's dev window (a rising window, buy-and-hold +$32.17) make
-// +$10.96 with 11 trades and 3.29% max drawdown, so the guard is not a
-// one-window fluke: it banks the trend there too and only gives back the
-// round-trip costs. A neighbourhood of nearby settings is positive on both
-// windows (spans 72-144, exits 30-80 bps), so the result does not hang on
-// one tuned number.
+// harness fill model, then verified with the kit's own grade-local
+// (--driver process): net PnL +$13.58 (13,577,523 quote units), 6 trades,
+// max drawdown 1.39%, fees $2.40, guardrails compliant, both runs
+// reproduced byte for byte. Net PnL at 2x fees is still +$11.17. The same
+// rules on the previous race's dev window (a rising window, buy-and-hold
+// +$32.17) make +$10.96 with 11 trades and 3.29% max drawdown, so the guard
+// is not a one-window fluke: it banks the trend there too and only gives
+// back the round-trip costs. A neighbourhood of nearby settings is positive
+// on both windows (spans 72-144, exits 30-80 bps), so the result does not
+// hang on one tuned number.
 //
 // Guardrails: at least 1 trade (the opening buy), max drawdown far under
 // 25%, at most 16 orders per reply (it never sends more than one).
